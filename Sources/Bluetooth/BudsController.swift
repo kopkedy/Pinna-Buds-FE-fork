@@ -156,9 +156,12 @@ final class BudsController: NSObject, ObservableObject {
     private var expiredControlCheck: UUID?
     private var checkedControlPeers: Set<UUID> = []
     private var selectedAdvertisementOnly = UserDefaults.standard.bool(forKey: "pinna.advertisingOnly")
-    /// No special options: CBConnectPeripheralOptionEnableAutoReconnect made
-    /// every connect to Galaxy Buds3 Pro fail with "invalid parameters" (1.0.1).
-    private let connectOptions: [String: Any] = [:]
+    /// Experimental: request Classic profile transport bridging when
+    /// an eligible BLE GATT connection to the same device exists.
+    /// This does not expose a raw RFCOMM socket.
+    private let connectOptions: [String: Any] = [
+        CBConnectPeripheralOptionEnableTransportBridgingKey: true
+    ]
     /// After a failed attempt, wait a moment instead of retrying in a tight loop.
     private var retryNotBefore = Date.distantPast
 
